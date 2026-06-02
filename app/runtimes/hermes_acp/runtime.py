@@ -3,7 +3,6 @@ from typing import Any
 from app.bridges.approval_bridge.bridge import ApprovalBridge
 from app.bridges.event_bridge.emitter import EventEmitter
 from app.runtimes.base import AgentRuntime
-from app.runtimes.hermes_acp.client import HermesACPClient
 from app.runtimes.hermes_acp.event_mapper import ACPEventMapper
 from app.runs.context import AgentContext
 from app.runs.schemas import RuntimeResult
@@ -29,6 +28,8 @@ class HermesACPRuntime(AgentRuntime):
             return await approvals.request_permission(action=action, risk=risk, payload=params)
 
         await emitter.emit("agent_runtime_started", "Hermes ACP runtime started", {"runtime": "hermes_acp"})
+        from app.runtimes.hermes_acp.client import HermesACPClient
+
         async with HermesACPClient(
             cwd=str(context.workspace_dir),
             on_event=on_event,

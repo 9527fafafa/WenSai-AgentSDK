@@ -99,7 +99,7 @@ async def receive_sandbox_file(
             output.write(chunk)
     await file.close()
 
-    return {"task_id": task_id, "filename": str(safe_path), "path": str(target)}
+    return {"task_id": task_id, "filename": safe_path.as_posix(), "path": str(target)}
 
 
 @app.delete("/internal/tasks/{task_id}/sandbox/files", dependencies=[Depends(require_internal_token)])
@@ -119,7 +119,7 @@ async def delete_sandbox_file(task_id: int, request: SandboxFileDeleteRequest):
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Refusing to delete directory through file endpoint")
         target.unlink()
 
-    return {"task_id": task_id, "filename": str(safe_path), "path": str(target), "status": "deleted"}
+    return {"task_id": task_id, "filename": safe_path.as_posix(), "path": str(target), "status": "deleted"}
 
 
 @app.delete("/internal/tasks/{task_id}/sandbox", dependencies=[Depends(require_internal_token)])

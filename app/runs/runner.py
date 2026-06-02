@@ -32,7 +32,7 @@ class TaskRunner:
             profile = self.profile_manager.resolve(task)
             context = AgentContext(task=task, workspace_dir=workspace_dir, backend=self.backend, profile=profile)
 
-            runtime = self.runtime_factory.create(task.agent_type or task.runtime)
+            runtime = self.runtime_factory.create(task.agent_type or task.runtime, task.model)
             result = await runtime.run(context)
 
             archived = await OutputCollector(context).archive_outputs()

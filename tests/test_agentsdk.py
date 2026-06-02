@@ -1,7 +1,7 @@
 import asyncio
 from app.runtimes.hermes_acp.event_mapper import ACPEventMapper
 
-from app.runtimes import HermesACPRuntime, RuntimeFactory
+from app.runtimes import DeepSeekRuntime, HermesACPRuntime, RuntimeFactory
 from app.runtimes.hermes_acp.runtime import ACPChunkEventBuffer
 from app.config import INTERNAL_API_TOKEN
 from app.main import app
@@ -14,6 +14,16 @@ from fastapi.testclient import TestClient
 def test_runtime_factory_resolves_hermes_acp():
     runtime = RuntimeFactory().create("hermes-acp")
     assert isinstance(runtime, HermesACPRuntime)
+
+
+def test_runtime_factory_resolves_deepseek_from_model():
+    runtime = RuntimeFactory().create("hermes-acp", "deepseek-v4")
+    assert isinstance(runtime, DeepSeekRuntime)
+
+
+def test_runtime_factory_resolves_deepseek_from_runtime():
+    runtime = RuntimeFactory().create("deepseek")
+    assert isinstance(runtime, DeepSeekRuntime)
 
 
 def test_acp_event_mapper_maps_agent_message():
